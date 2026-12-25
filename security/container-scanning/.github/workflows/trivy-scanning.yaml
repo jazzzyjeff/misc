@@ -23,7 +23,7 @@ jobs:
           docker build -f ./container-scanning/Dockerfile -t container-scanning-poc:${{ github.sha }} .
 
       - name: Run Vulnerability Scanner Against Image
-        uses: aquasecurity/trivy-action@0.0.7
+        uses: aquasecurity/trivy-action@f498173417e692845cf32bda7071ce9baa3e109e # v0.0.7
         with:
           image-ref: 'container-scanning-poc:${{ github.sha }}'
           format: 'table'
